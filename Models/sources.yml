@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: flexfit
+    database: LAB_DB
+    schema: FLEXFIT_STG
+
+    tables:
+      - name: members
+      - name: classes
+      - name: instructors
+      - name: locations
+      - name: attendance

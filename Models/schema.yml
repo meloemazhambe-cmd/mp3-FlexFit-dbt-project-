@@ -1,0 +1,52 @@
+
+version: 2
+
+models:
+
+  - name: stg_members
+    description: "Cleaned member records from FlexFit."
+    columns:
+      - name: member_id
+        description: "Unique identifier for each member."
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_classes
+    description: "Cleaned class records from FlexFit."
+    columns:
+      - name: class_id
+        description: "Unique identifier for each class."
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_attendance
+    description: "Cleaned booking and attendance records."
+    columns:
+      - name: attendance_id
+        description: "Unique identifier for each attendance record."
+        tests:
+          - unique
+          - not_null
+
+      - name: booked_flag
+        description: "Indicates whether the class was booked."
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+  - name: fact_class_attendance
+    description: "Fact table with one row per attendance ID."
+    columns:
+      - name: attendance_id
+        description: "Grain of the fact table."
+        tests:
+          - unique
+
+      - name: member_id
+        description: "Member associated with the attendance."
+        tests:
+          - relationships:
+              to: ref('dim_member')
+              field: member_id

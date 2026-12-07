@@ -1,0 +1,28 @@
+name: mp3_flexfit
+version: 1.0.0
+config-version: 2
+profile: mp3_flexfit
+model-paths:
+  - models
+analysis-paths:
+  - analyses
+test-paths:
+  - tests
+seed-paths:
+  - seeds
+macro-paths:
+  - macros
+snapshot-paths:
+  - snapshots
+models:
+  mp3_flexfit:
+    +materialized: view
+
+    staging:
+      +materialized: view
+
+    intermediate:
+      +materialized: view
+
+    marts:
+      +materialized: table
